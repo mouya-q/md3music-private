@@ -36,3 +36,14 @@ const double kFlClashListRowVerticalPadding =
     prism_metrics.listRowVerticalPadding;
 const double kFlClashListTwoLineRowVerticalPadding =
     prism_metrics.listRowVerticalPadding;
+
+// Upstream's newer Prism exposes `Checkbox.edgeInset` / `Switch.edgeInset`: how
+// far each control's drawable sits inside its tap target, so a list row can pull
+// its trailing padding back by that much and keep the glyph optically aligned.
+// This vendored revision draws both controls centred in a 48 dp target whose
+// visible box/track is smaller, so the same insets are (48 - drawable) / 2:
+//   Checkbox: target 48, press region radius (48/2 - 4) => 20 dp box    => 14
+//   Switch:   target 48 high, 32 dp track (4 dp either side)             => (48-32)/2 = 8
+// Kept local to the copied FlClash layer so app-wide row geometry is untouched.
+const double kFlClashCheckboxEdgeInset = 14.0;
+const double kFlClashSwitchEdgeInset = 8.0;

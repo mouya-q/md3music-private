@@ -777,10 +777,7 @@ class ScaffoldState extends State<Scaffold>
         isMobileView &&
         ModalRoute.of(context)?.impliesAppBarDismissal == true;
     final compactTitle = isCompact || pushed;
-    final titleEndInset = appBarActionInset(
-      context,
-      isCompactBar(context, isMobileView),
-    );
+    final titleEndInset = appBarActionInset(isCompactBar(context, isMobileView));
     // Under a sheet the bar drops its actions, so none reads as the sheet's.
     final uncovered = ReverseAnimation(sheetCoverOf(context));
     return ScaffoldBar(

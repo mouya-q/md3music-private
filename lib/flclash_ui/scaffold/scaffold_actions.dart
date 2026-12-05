@@ -39,8 +39,9 @@ Widget _presentAction(Widget action, {required bool gap}) =>
     gap ? action : BarItemPresence(child: action);
 
 Widget _barButton(IconButtonData data, {Widget? icon}) => ElasticPress(
-  enabled:
-      !data.isLoading && (data.onPressed != null || data.menuItems != null),
+  // This vendored Prism revision has no IconButtonData.menuItems (upstream's
+  // newer one can carry a submenu), so a button is actionable only via onPressed.
+  enabled: !data.isLoading && data.onPressed != null,
   child: AppBarActionButton(data: data, icon: icon),
 );
 
@@ -99,9 +100,9 @@ class _SelectionButtons {
             label: data.tooltip ?? '',
             checked: data.isSelected,
             onPressed: data.isLoading ? null : data.onPressed,
-            subItems: data.isLoading
-                ? const []
-                : data.menuItems?.call() ?? const [],
+            // No IconButtonData.menuItems in this Prism revision: folded actions
+            // are plain items, so a folded button has no nested submenu.
+            subItems: const [],
           ),
       ...menuItems,
     ],

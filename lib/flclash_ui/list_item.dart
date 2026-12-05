@@ -428,7 +428,7 @@ class ListItem<T> extends StatelessWidget {
               : () {
                   checkboxDelegate.onChanged!(!checkboxDelegate.value);
                 },
-          trailingInset: Checkbox.edgeInset,
+          trailingInset: kFlClashCheckboxEdgeInset,
           trailing: Checkbox(
             value: checkboxDelegate.value,
             onChanged: checkboxDelegate.onChanged,
@@ -443,7 +443,7 @@ class ListItem<T> extends StatelessWidget {
               : () {
                   toggleAction.onChanged!(!toggleAction.value);
                 },
-          trailingInset: Switch.edgeInset,
+          trailingInset: kFlClashSwitchEdgeInset,
           trailing: Switch(
             value: toggleAction.value,
             onChanged: toggleAction.onChanged,
