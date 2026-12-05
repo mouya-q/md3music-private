@@ -1,0 +1,50 @@
+# ── 构建产物与工具缓存 ───────────────────────────────────────────────
+/build/
+/.dart_tool/
+/.gradle/
+/.kotlin/
+/.idea/
+/.androidide/
+/.vscode/
+/.fleet/
+/.backup/
+/node_modules/
+__pycache__/
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/build/
+android/app/.cxx/
+android/.cxx/
+**/keystore.properties
+**/key.properties
+
+# Flutter 生成的平台注册表（由 flutter pub get 重新生成）
+**/GeneratedPluginRegistrant.java
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# ── 凭据 ────────────────────────────────────────────────────────────
+*.jks
+*.keystore
+
+# ── 本仓库特意保留的原生资产（勿忽略）──────────────────────────────
+# android/app/src/main/jniLibs/*/libkugou_server.so   预编译 Rust 服务
+# third_party/just_audio/android/src/main/jniLibs/    预编译 ALAC/FLAC JNI
+# android/app/libs/onnxruntime-android-*.aar          自编 reduced-ops AAR
+# android/app/src/**/assets/models/*.onnx             深度/分离模型
+# 上述文件是构建必需输入（CI 不编译 Rust android target、不跑 ndk-build），
+# 因此本文件不忽略 *.so / *.aar / *.onnx。
+
+# ── ndk-build 中间产物（非构建输入，构建用 jniLibs/）────────────────
+third_party/just_audio/android/src/main/jni/obj/
+
+# ── 仓库导出工具的中间态 ────────────────────────────────────────────
+/.import.fastimport
+/.md3/
+
+# ── 系统杂项 ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.iml
