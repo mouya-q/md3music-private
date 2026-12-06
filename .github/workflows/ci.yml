@@ -188,9 +188,14 @@ jobs:
           test "$(impeller_val "$lite_apk")" = "false"
           echo "引擎校验通过：标准版=Skia"
 
-          # 反向：标准包不得含 TV 焦点符号（--obfuscate 后查 split-debug-info 符号表）
-          if grep -aq DpadFocusable "build/symbols/std-arm64/app.android-arm64.symbols"; then
-            echo "::error::标准包混入 TV 焦点符号: $lite_apk"; exit 1
+          # 反向：标准包不得含 TV 专属页面（--obfuscate 后查 split-debug-info 符号表）。
+          # 注意：不校验 DpadFocusable —— tv_folder_picker_sheet / tv_player_tab_bar
+          # 这两个组件对非 TV 构建同样可用（pickFolderTv 兜底入口、非 TV 走 onTap），
+          # 树摇不会剔除它们，dpad 符号在标准包中出现是预期行为。
+          # 判据改用 _buildRemoteControlSection：设置页「遥控器」分区由
+          # if (kTvBuild) 硬门控（正常构建不编入），是干净的 TV 专属符号。
+          if grep -aq _buildRemoteControlSection "build/symbols/std-arm64/app.android-arm64.symbols"; then
+            echo "::error::标准包混入 TV 专属页面符号: $lite_apk"; exit 1
           fi
 
       # 上传构建产物（每个 APK 单独一个 artifact，方便下载）
